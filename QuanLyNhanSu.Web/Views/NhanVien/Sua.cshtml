@@ -1,0 +1,21 @@
+@model NhanVien
+@{ ViewData["Title"] = Model.Id == 0 ? "Thêm nhân viên" : "Sửa hồ sơ"; }
+<h1>@ViewData["Title"]</h1>
+<form class="o" method="post" asp-action="Sua" asp-route-id="@Model.Id" novalidate>
+    <input type="hidden" asp-for="Id">
+    <div class="row g-3">
+        <label class="col-md-3">Mã nhân viên<input class="form-control" asp-for="MaNV"><span asp-validation-for="MaNV"></span></label>
+        <label class="col-md-6">Họ tên<input class="form-control" asp-for="HoTen"><span asp-validation-for="HoTen"></span></label>
+        <label class="col-md-3">Giới tính<select class="form-select" asp-for="GioiTinh"><option>Nam</option><option>Nữ</option></select></label>
+        <label class="col-md-3">Ngày sinh<input class="form-control" type="date" name="NgaySinh" value="@DinhDang.Nhap(Model.NgaySinh)"><span asp-validation-for="NgaySinh"></span></label>
+        <label class="col-md-3">Điện thoại<input class="form-control" asp-for="DienThoai"><span asp-validation-for="DienThoai"></span></label>
+        <label class="col-md-6">Email<input class="form-control" asp-for="Email"><span asp-validation-for="Email"></span></label>
+        <label class="col-12">Địa chỉ<input class="form-control" asp-for="DiaChi"></label>
+        <label class="col-md-6">Phòng ban<select class="form-select" asp-for="PhongBanId"><option value="0">Chọn phòng ban</option>@foreach (PhongBan p in ViewBag.PhongBan) { <option value="@p.Id">@p.Ten</option> }</select><span asp-validation-for="PhongBanId"></span></label>
+        <label class="col-md-6">Chức vụ<select class="form-select" asp-for="ChucVuId"><option value="0">Chọn chức vụ</option>@foreach (ChucVu c in ViewBag.ChucVu) { <option value="@c.Id">@c.Ten (phụ cấp @DinhDang.Tien(c.PhuCap) đ)</option> }</select><span asp-validation-for="ChucVuId"></span></label>
+        <label class="col-md-4">Lương cơ bản (đồng)<input class="form-control" type="number" step="1" name="LuongCoBan" value="@Model.LuongCoBan.ToString("0")"><span asp-validation-for="LuongCoBan"></span></label>
+        <label class="col-md-4">Ngày vào làm<input class="form-control" type="date" name="NgayVaoLam" value="@DinhDang.Nhap(Model.NgayVaoLam)"><span asp-validation-for="NgayVaoLam"></span></label>
+        <label class="col-md-4">Ngày làm việc cuối, nếu nghỉ việc<input class="form-control" type="date" name="NgayNghiViec" value="@DinhDang.Nhap(Model.NgayNghiViec)"><span asp-validation-for="NgayNghiViec"></span></label>
+    </div>
+    <div class="mt-3"><button class="btn btn-primary">Lưu hồ sơ</button> <a class="btn btn-link" asp-action="Index">Quay lại</a></div>
+</form>

@@ -1,0 +1,25 @@
+:root { --bs-body-font-size: .95rem; --chinh: #14324a; }
+body { background: #f4f6f8; }
+.dau { background: var(--chinh); color: #fff; display: flex; align-items: center; gap: 22px; padding: 0 24px; flex-wrap: wrap; }
+.dau a { color: #d5e1ea; text-decoration: none; }
+.dau .ten { color: #fff; font-weight: 700; font-size: 1.1rem; padding: 14px 0; }
+.dau nav { display: flex; flex-wrap: wrap; }
+.dau nav a { padding: 15px 11px 12px; border-bottom: 3px solid transparent; }
+.dau nav a:hover { color: #fff; } .dau nav a.active { color: #fff; border-color: #f2b134; }
+.nguoi { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+h1 { font-size: 1.55rem; font-weight: 700; margin-bottom: 1rem; } h2 { font-size: 1.1rem; font-weight: 700; }
+.o { background: #fff; border: 1px solid #dbe1e7; border-radius: 6px; padding: 18px 20px; margin-bottom: 18px; }
+.btn-primary { --bs-btn-bg: #1d5c8a; --bs-btn-border-color: #1d5c8a; --bs-btn-hover-bg: #174b71; --bs-btn-hover-border-color: #174b71; }
+table.table { margin-bottom: 0; } .table th { font-size: .85rem; color: #51606d; }
+.so { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cs { display: flex; gap: 46px; flex-wrap: wrap; } .cs dt { font-weight: 400; color: #51606d; } .cs dd { font-size: 1.7rem; font-weight: 700; margin: 0; }
+.thanh { display: grid; grid-template-columns: 170px 1fr 120px; gap: 10px; align-items: center; margin-bottom: 8px; }
+.thanh i { display: block; height: 18px; background: #1d5c8a; border-radius: 2px; min-width: 2px; }
+.cong td, .cong th { padding: 4px 2px; text-align: center; font-size: .8rem; border: 1px solid #e2e7ec; } .cong td:first-child, .cong th:first-child { text-align: left; padding: 4px 8px; white-space: nowrap; }
+.cong .nghi { background: #eef1f4; } .cong .phep { background: #dcecff; } .cong .le { background: #ffe9bf; } .cong .thieu { background: #fbdcd9; }
+.field-validation-error { color: #b02a1e; font-size: .87rem; }
+.phieu { max-width: 640px; margin: auto; } .phieu td:last-child { text-align: right; } .phieu .tong td { font-weight: 700; border-top: 2px solid #333; }
+form.dong { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; } form.dong label { font-size: .85rem; color: #51606d; }
+.nho { max-width: 400px; margin: 7vh auto; }
+@media print { .dau, .khong-in { display: none !important; } body { background: #fff; } .o { border: 0; } }
+@media (max-width: 700px) { .thanh { grid-template-columns: 110px 1fr 90px; } }

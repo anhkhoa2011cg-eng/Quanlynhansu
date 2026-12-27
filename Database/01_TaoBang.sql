@@ -1,0 +1,117 @@
+-- Tạo cơ sở dữ liệu và các bảng (SQL Server)
+IF DB_ID(N'QuanLyNhanSu') IS NULL
+    CREATE DATABASE QuanLyNhanSu;
+GO
+USE QuanLyNhanSu;
+GO
+DROP TABLE IF EXISTS BangLuong;
+DROP TABLE IF EXISTS KyLuong;
+DROP TABLE IF EXISTS ThuongKhauTru;
+DROP TABLE IF EXISTS NghiPhep;
+DROP TABLE IF EXISTS ChamCong;
+DROP TABLE IF EXISTS NgayLe;
+DROP TABLE IF EXISTS TaiKhoan;
+DROP TABLE IF EXISTS NhanVien;
+DROP TABLE IF EXISTS ChucVu;
+DROP TABLE IF EXISTS PhongBan;
+GO
+CREATE TABLE PhongBan (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Ma VARCHAR(10) NOT NULL UNIQUE,
+    Ten NVARCHAR(100) NOT NULL
+);
+CREATE TABLE ChucVu (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Ten NVARCHAR(100) NOT NULL UNIQUE,
+    PhuCap DECIMAL(18,0) NOT NULL DEFAULT 0 CHECK (PhuCap >= 0)
+);
+CREATE TABLE NhanVien (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    MaNV VARCHAR(10) NOT NULL UNIQUE,
+    HoTen NVARCHAR(100) NOT NULL,
+    GioiTinh NVARCHAR(3) NOT NULL CHECK (GioiTinh IN (N'Nam', N'Nữ')),
+    NgaySinh DATE NOT NULL,
+    DienThoai VARCHAR(10) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    DiaChi NVARCHAR(200) NOT NULL DEFAULT N'',
+    PhongBanId INT NOT NULL REFERENCES PhongBan(Id),
+    ChucVuId INT NOT NULL REFERENCES ChucVu(Id),
+    NgayVaoLam DATE NOT NULL,
+    NgayNghiViec DATE NULL,
+    LuongCoBan DECIMAL(18,0) NOT NULL CHECK (LuongCoBan > 0),
+    CHECK (NgayNghiViec IS NULL OR NgayNghiViec >= NgayVaoLam)
+);
+CREATE TABLE TaiKhoan (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    TenDangNhap VARCHAR(50) NOT NULL UNIQUE,
+    MatKhauBam VARCHAR(200) NOT NULL,
+    VaiTro VARCHAR(20) NOT NULL CHECK (VaiTro IN ('QuanTri', 'NhanSu', 'NhanVien')),
+    NhanVienId INT NULL REFERENCES NhanVien(Id),
+    HoatDong BIT NOT NULL DEFAULT 1
+);
+CREATE TABLE NgayLe (
+    Ngay DATE PRIMARY KEY,
+    Ten NVARCHAR(100) NOT NULL
+);
+CREATE TABLE ChamCong (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NhanVienId INT NOT NULL REFERENCES NhanVien(Id),
+    Ngay DATE NOT NULL,
+    GioVao DATETIME2(0) NOT NULL,
+    GioRa DATETIME2(0) NULL,
+    UNIQUE (NhanVienId, Ngay),
+    CHECK (GioRa IS NULL OR GioRa > GioVao)
+);
+CREATE TABLE NghiPhep (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NhanVienId INT NOT NULL REFERENCES NhanVien(Id),
+    Loai VARCHAR(20) NOT NULL CHECK (Loai IN ('PhepNam', 'KhongLuong')),
+    TuNgay DATE NOT NULL,
+    DenNgay DATE NOT NULL,
+    SoNgay INT NOT NULL CHECK (SoNgay > 0),
+    LyDo NVARCHAR(200) NOT NULL,
+    TrangThai VARCHAR(20) NOT NULL DEFAULT 'ChoDuyet'
+        CHECK (TrangThai IN ('ChoDuyet', 'DaDuyet', 'TuChoi')),
+    NguoiDuyetId INT NULL REFERENCES TaiKhoan(Id),
+    NgayTao DATETIME2(0) NOT NULL,
+    CHECK (DenNgay >= TuNgay)
+);
+CREATE TABLE ThuongKhauTru (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NhanVienId INT NOT NULL REFERENCES NhanVien(Id),
+    Loai VARCHAR(10) NOT NULL CHECK (Loai IN ('Thuong', 'KhauTru')),
+    Ngay DATE NOT NULL,
+    SoTien DECIMAL(18,0) NOT NULL CHECK (SoTien > 0),
+    LyDo NVARCHAR(200) NOT NULL
+);
+CREATE TABLE KyLuong (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Thang INT NOT NULL CHECK (Thang BETWEEN 1 AND 12),
+    Nam INT NOT NULL CHECK (Nam BETWEEN 2000 AND 2100),
+    DaChot BIT NOT NULL DEFAULT 0,
+    NgayTinh DATETIME2(0) NOT NULL,
+    UNIQUE (Thang, Nam)
+);
+CREATE TABLE BangLuong (
+    KyLuongId INT NOT NULL REFERENCES KyLuong(Id),
+    NhanVienId INT NOT NULL REFERENCES NhanVien(Id),
+    LuongCoBan DECIMAL(18,0) NOT NULL,
+    CongChuan INT NOT NULL,
+    CongLam DECIMAL(5,1) NOT NULL,
+    CongPhep DECIMAL(5,1) NOT NULL,
+    CongLe DECIMAL(5,1) NOT NULL,
+    GioLamThem DECIMAL(6,1) NOT NULL,
+    LuongCong DECIMAL(18,0) NOT NULL,
+    PhuCap DECIMAL(18,0) NOT NULL,
+    TienLamThem DECIMAL(18,0) NOT NULL,
+    Thuong DECIMAL(18,0) NOT NULL,
+    BaoHiem DECIMAL(18,0) NOT NULL,
+    KhauTru DECIMAL(18,0) NOT NULL,
+    KhauTruConLai DECIMAL(18,0) NOT NULL,
+    ThucLinh DECIMAL(18,0) NOT NULL,
+    PRIMARY KEY (KyLuongId, NhanVienId)
+);
+CREATE INDEX IX_ChamCong_Ngay ON ChamCong(Ngay);
+CREATE INDEX IX_NghiPhep_TrangThai ON NghiPhep(TrangThai, TuNgay);
+CREATE INDEX IX_ThuongKhauTru_Ngay ON ThuongKhauTru(Ngay);
+GO

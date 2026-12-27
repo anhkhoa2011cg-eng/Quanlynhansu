@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Đăng nhập"; }
+<div class="o nho">
+    <h1>Đăng nhập</h1>
+    @if (ViewBag.Loi != null) { <div class="alert alert-danger">@ViewBag.Loi</div> }
+    <form method="post" asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]">
+        <label class="form-label w-100">Tên đăng nhập<input class="form-control" name="tenDangNhap" value="@ViewBag.Ten" required autocomplete="username" autofocus></label>
+        <label class="form-label w-100">Mật khẩu<input class="form-control" type="password" name="matKhau" required autocomplete="current-password"></label>
+        <button class="btn btn-primary w-100 mt-2">Đăng nhập</button>
+    </form>
+</div>

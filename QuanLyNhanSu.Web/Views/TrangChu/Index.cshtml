@@ -1,0 +1,17 @@
+@model TongQuan
+@{ ViewData["Title"] = "Tổng quan"; var maxP = Math.Max(1, Model.TheoPhong.Select(p => p.So).DefaultIfEmpty(1).Max()); var maxL = Math.Max(1, Model.KyLuong.Select(k => k.TongThucLinh).DefaultIfEmpty(1).Max()); }
+<h1>Tổng quan</h1>
+<div class="o"><dl class="cs mb-0">
+    <div><dt>Nhân viên đang làm</dt><dd>@Model.SoNhanVien</dd></div>
+    <div><dt>Đã chấm công hôm nay</dt><dd>@Model.CoMat</dd></div>
+    <div><dt>Đơn nghỉ chờ duyệt</dt><dd><a asp-controller="NghiPhep" asp-action="Index" asp-route-trangThai="ChoDuyet">@Model.DonCho</a></dd></div>
+</dl></div>
+<div class="row">
+    <div class="col-lg-6"><section class="o"><h2>Nhân viên theo phòng ban</h2>
+        @foreach (var (ten, so) in Model.TheoPhong) { <div class="thanh"><span>@ten</span><i style="width:@(so * 100 / maxP)%"></i><span class="so">@so</span></div> }
+    </section></div>
+    <div class="col-lg-6"><section class="o"><h2>Tổng thực lĩnh theo tháng (đồng)</h2>
+        @foreach (var k in Model.KyLuong) { <div class="thanh"><span>Tháng @k.Thang/@k.Nam @(k.DaChot ? "" : "(tạm tính)")</span><i style="width:@((int)(k.TongThucLinh * 100 / maxL))%"></i><span class="so">@DinhDang.Tien(k.TongThucLinh)</span></div> }
+        @if (Model.KyLuong.Count == 0) { <p>Chưa có kỳ lương. <a asp-controller="Luong" asp-action="Index">Tính lương</a></p> }
+    </section></div>
+</div>

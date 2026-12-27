@@ -1,0 +1,55 @@
+@{
+    var ql = User.IsInRole(VaiTroHeThong.QuanTri) || User.IsInRole(VaiTroHeThong.NhanSu);
+    var trang = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Chon(string c) => trang == c ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] | Quản lý nhân sự</title>
+    <link rel="stylesheet" href="~/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/site.css">
+</head>
+<body>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <header class="dau">
+        <a class="ten" asp-controller="TrangChu" asp-action="Index">Quản lý nhân sự</a>
+        <nav>
+            @if (ql)
+            {
+                <a class="@Chon("TrangChu")" asp-controller="TrangChu" asp-action="Index">Tổng quan</a>
+                <a class="@Chon("NhanVien")" asp-controller="NhanVien" asp-action="Index">Nhân viên</a>
+                <a class="@Chon("ChamCong")" asp-controller="ChamCong" asp-action="Index">Bảng công</a>
+                <a class="@Chon("NghiPhep")" asp-controller="NghiPhep" asp-action="Index">Nghỉ phép</a>
+                <a class="@Chon("ThuongKhauTru")" asp-controller="ThuongKhauTru" asp-action="Index">Thưởng, khấu trừ</a>
+                <a class="@Chon("Luong")" asp-controller="Luong" asp-action="Index">Lương</a>
+                <a class="@Chon("DanhMuc")" asp-controller="DanhMuc" asp-action="Index">Danh mục</a>
+                @if (User.IsInRole(VaiTroHeThong.QuanTri))
+                {
+                    <a class="@Chon("TaiKhoan")" asp-controller="TaiKhoan" asp-action="Index">Tài khoản</a>
+                }
+            }
+            else
+            {
+                <a class="@Chon("TrangChu")" asp-controller="TrangChu" asp-action="Index">Trang của tôi</a>
+                <a class="@Chon("ChamCong")" asp-controller="ChamCong" asp-action="Index">Bảng công</a>
+                <a class="@Chon("Luong")" asp-controller="Luong" asp-action="CuaToi">Phiếu lương</a>
+            }
+        </nav>
+        <div class="nguoi">
+            <a asp-controller="TaiKhoan" asp-action="DoiMatKhau" title="Đổi mật khẩu">@User.Identity.Name</a>
+            <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post"><button class="btn btn-sm btn-outline-light">Đăng xuất</button></form>
+        </div>
+    </header>
+}
+<main class="container-xl py-4">
+    @if (TempData["ThanhCong"] is string ok) { <div class="alert alert-success" role="status">@ok</div> }
+    @if (TempData["Loi"] is string loi) { <div class="alert alert-danger" role="alert">@loi</div> }
+    @RenderBody()
+</main>
+<script src="~/lib/xacnhan.js"></script>
+</body>
+</html>

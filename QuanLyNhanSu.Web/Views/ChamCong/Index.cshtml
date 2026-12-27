@@ -1,0 +1,43 @@
+@model BangCong
+@{
+    ViewData["Title"] = "Bảng công";
+    var ql = !User.IsInRole(VaiTroHeThong.NhanVien);
+    var ngay = BoTinhLuong.CacNgay(Model.Thang, Model.Nam).ToList();
+}
+<h1>Bảng công tháng @Model.Thang/@Model.Nam</h1>
+<section class="o">
+    <form class="dong mb-3" method="get">
+        <label>Tháng<input class="form-control" type="number" name="thang" min="1" max="12" value="@Model.Thang"></label>
+        <label>Năm<input class="form-control" type="number" name="nam" min="2000" max="2100" value="@Model.Nam"></label>
+        <button class="btn btn-outline-primary">Xem</button>
+    </form>
+    <div class="table-responsive"><table class="cong w-100"><thead><tr><th>Nhân viên</th>
+        @foreach (var d in ngay) { <th class="@(BoTinhLuong.CuoiTuan(d) ? "nghi" : "")">@d.Day</th> }
+        <th>Công</th><th>Làm thêm</th></tr></thead><tbody>
+    @foreach (var n in Model.NhanVien)
+    {
+        decimal tong = 0, them = 0;
+        <tr><td>@n.MaNV @n.HoTen</td>
+        @foreach (var d in ngay)
+        {
+            var nghi = BoTinhLuong.CuoiTuan(d); var le = Model.Le.Contains(d); var phep = Model.Phep.Contains((n.Id, d));
+            var (cong, lt) = Model.Cong.TryGetValue((n.Id, d), out var c) ? BoTinhLuong.TinhCong(c.GioVao, c.GioRa, nghi || le) : (0m, 0m);
+            tong += cong; them += lt;
+            var lop = le ? "le" : nghi ? "nghi" : phep ? "phep" : c != null && cong < 1 ? "thieu" : "";
+            <td class="@lop" title="@(c == null ? "" : $"{c.GioVao:HH:mm} - {c.GioRa:HH:mm}")">@(cong > 0 ? DinhDang.So(cong) : le ? "L" : phep && !nghi ? "P" : c != null && lt > 0 ? "+" : c != null ? "0" : "")</td>
+        }
+        <td><b>@DinhDang.So(tong)</b></td><td>@DinhDang.So(them)</td></tr>
+    }
+    </tbody></table></div>
+    <p class="mt-2 mb-0"><small>1: đủ công. 0,5: nửa công. P: nghỉ có đơn đã duyệt. L: ngày lễ. +: làm thêm ngày nghỉ. Nền đỏ: thiếu giờ hoặc chưa chấm giờ ra.</small></p>
+</section>
+@if (ql)
+{
+    <section class="o"><h2>Sửa công</h2>
+        <form class="dong" asp-action="Sua" method="post">
+            <label>Nhân viên<select class="form-select" name="nhanVienId">@foreach (var n in Model.NhanVien) { <option value="@n.Id">@n.MaNV @n.HoTen</option> }</select></label>
+            <label>Ngày<input class="form-control" type="date" name="ngay" required></label>
+            <label>Giờ vào<input class="form-control" type="time" name="vao"></label><label>Giờ ra<input class="form-control" type="time" name="ra"></label>
+            <button class="btn btn-primary">Lưu công</button>
+        </form><p class="mt-2 mb-0"><small>Để trống cả giờ vào và giờ ra để xóa công của ngày đó.</small></p></section>
+}

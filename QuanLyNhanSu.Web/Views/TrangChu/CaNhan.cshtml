@@ -1,0 +1,30 @@
+@model CaNhan
+@{ ViewData["Title"] = "Trang của tôi"; var c = Model.HomNay; }
+<h1>Xin chào, @Model.NhanVien.HoTen</h1>
+<div class="row">
+    <div class="col-lg-5">
+        <section class="o"><h2>Chấm công hôm nay</h2>
+            <p>Giờ vào: <b>@(c?.GioVao.ToString("HH:mm") ?? "chưa có")</b><br>Giờ ra: <b>@(c?.GioRa?.ToString("HH:mm") ?? "chưa có")</b></p>
+            <form asp-controller="ChamCong" asp-action="Bam" method="post"><button class="btn btn-primary">@(c == null ? "Chấm giờ vào" : "Chấm giờ ra")</button></form>
+        </section>
+        <section class="o"><h2>Gửi đơn nghỉ</h2>
+            <p>Phép năm: đã dùng @Model.DaNghi trên @Model.DuocNghi ngày, tính cả đơn chờ duyệt.</p>
+            <form asp-controller="NghiPhep" asp-action="Gui" method="post">
+                <label class="form-label w-100">Loại nghỉ<select class="form-select" name="Loai"><option value="PhepNam">Phép năm</option><option value="KhongLuong">Không lương</option></select></label>
+                <div class="row"><label class="form-label col">Từ ngày<input class="form-control" type="date" name="TuNgay" required></label><label class="form-label col">Đến ngày<input class="form-control" type="date" name="DenNgay" required></label></div>
+                <label class="form-label w-100">Lý do<input class="form-control" name="LyDo" maxlength="200" required></label>
+                <button class="btn btn-primary">Gửi đơn</button>
+            </form>
+        </section>
+    </div>
+    <div class="col-lg-7"><section class="o"><h2>Đơn nghỉ của tôi</h2>
+        <table class="table"><thead><tr><th>Thời gian</th><th>Loại</th><th class="so">Số ngày</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+        @foreach (var d in Model.Don)
+        {
+            <tr><td>@DinhDang.Ngay(d.TuNgay) - @DinhDang.Ngay(d.DenNgay)<br><small>@d.LyDo</small></td><td>@DinhDang.LoaiNghi(d.Loai)</td><td class="so">@d.SoNgay</td><td>@DinhDang.TrangThai(d.TrangThai)</td>
+                <td>@if (d.TrangThai == NghiPhep.ChoDuyet) { <form asp-controller="NghiPhep" asp-action="Huy" method="post" data-hoi="Hủy đơn này?"><input type="hidden" name="id" value="@d.Id"><button class="btn btn-sm btn-outline-secondary">Hủy</button></form> }</td></tr>
+        }
+        </tbody></table>
+        @if (Model.Don.Count == 0) { <p class="mb-0">Bạn chưa gửi đơn nào.</p> }
+    </section></div>
+</div>

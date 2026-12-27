@@ -1,0 +1,18 @@
+@model List<TaiKhoan>
+@{ ViewData["Title"] = "Tài khoản"; }
+<h1>Tài khoản</h1>
+<section class="o"><h2>Tạo tài khoản</h2>
+    <form class="dong" asp-action="Them" method="post" autocomplete="off">
+        <label>Tên đăng nhập<input class="form-control" name="tenDangNhap" required></label>
+        <label>Mật khẩu<input class="form-control" type="password" name="matKhau" minlength="8" required autocomplete="new-password"></label>
+        <label>Vai trò<select class="form-select" name="vaiTro"><option value="NhanVien">Nhân viên</option><option value="NhanSu">Nhân sự</option><option value="QuanTri">Quản trị</option></select></label>
+        <label>Hồ sơ<select class="form-select" name="nhanVienId"><option value="0">Không gắn</option>@foreach (NhanVien n in ViewBag.NhanVien) { <option value="@n.Id">@n.MaNV @n.HoTen</option> }</select></label>
+        <button class="btn btn-primary">Tạo</button>
+    </form></section>
+<section class="o"><table class="table"><thead><tr><th>Tên đăng nhập</th><th>Người dùng</th><th>Vai trò</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+@foreach (var t in Model)
+{
+    <tr><td>@t.TenDangNhap</td><td>@t.HoTen</td><td>@DinhDang.VaiTro(t.VaiTro)</td><td>@(t.HoatDong ? "Hoạt động" : "Đã khóa")</td>
+        <td><form asp-action="Khoa" method="post"><input type="hidden" name="id" value="@t.Id"><input type="hidden" name="hoatDong" value="@(t.HoatDong ? "false" : "true")"><button class="btn btn-sm btn-outline-secondary">@(t.HoatDong ? "Khóa" : "Mở khóa")</button></form></td></tr>
+}
+</tbody></table></section>

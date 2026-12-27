@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Đổi mật khẩu"; }
+<div class="o nho"><h1>Đổi mật khẩu</h1>
+    <form method="post">
+        <label class="form-label w-100">Mật khẩu hiện tại<input class="form-control" type="password" name="cu" required autocomplete="current-password"></label>
+        <label class="form-label w-100">Mật khẩu mới, từ 8 ký tự<input class="form-control" type="password" name="moi" minlength="8" required autocomplete="new-password"></label>
+        <label class="form-label w-100">Nhập lại mật khẩu mới<input class="form-control" type="password" name="nhapLai" minlength="8" required autocomplete="new-password"></label>
+        <button class="btn btn-primary">Đổi mật khẩu</button>
+    </form></div>

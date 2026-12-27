@@ -1,0 +1,19 @@
+@model List<DongLuong>
+@{ KyLuong ky = ViewBag.Ky; ViewData["Title"] = $"Bảng lương {ky.Thang}/{ky.Nam}"; }
+<div class="d-flex justify-content-between flex-wrap"><h1>Bảng lương tháng @ky.Thang/@ky.Nam @(ky.DaChot ? "(đã chốt)" : "(tạm tính)")</h1>
+<div class="d-flex gap-2 khong-in mb-3">
+    <a class="btn btn-outline-primary" asp-action="Xuat" asp-route-thang="@ky.Thang" asp-route-nam="@ky.Nam">Xuất Excel (CSV)</a>
+    @if (!ky.DaChot)
+    {
+        <form asp-action="Tinh" method="post"><input type="hidden" name="thang" value="@ky.Thang"><input type="hidden" name="nam" value="@ky.Nam"><button class="btn btn-outline-primary">Tính lại</button></form>
+        <form asp-action="Chot" method="post" data-hoi="Chốt lương tháng @ky.Thang/@ky.Nam? Sau khi chốt sẽ không sửa được."><input type="hidden" name="thang" value="@ky.Thang"><input type="hidden" name="nam" value="@ky.Nam"><button class="btn btn-primary">Chốt lương</button></form>
+    }
+</div></div>
+<section class="o table-responsive"><table class="table"><thead><tr><th>Nhân viên</th><th class="so">Công</th><th class="so">Giờ thêm</th><th class="so">Lương công</th><th class="so">Phụ cấp</th><th class="so">Làm thêm</th><th class="so">Thưởng</th><th class="so">Bảo hiểm</th><th class="so">Khấu trừ</th><th class="so">Thực lĩnh</th><th></th></tr></thead><tbody>
+@foreach (var d in Model)
+{
+    var k = d.KetQua;
+    <tr><td>@d.MaNV @d.HoTen<br><small>@d.TenPhongBan</small></td><td class="so">@DinhDang.So(k.CongHuongLuong)/@k.CongChuan</td><td class="so">@DinhDang.So(k.GioLamThem)</td><td class="so">@DinhDang.Tien(k.LuongCong)</td><td class="so">@DinhDang.Tien(k.PhuCap)</td><td class="so">@DinhDang.Tien(k.TienLamThem)</td><td class="so">@DinhDang.Tien(k.Thuong)</td><td class="so">@DinhDang.Tien(k.BaoHiem)</td><td class="so">@DinhDang.Tien(k.KhauTru)@if (k.KhauTruConLai > 0) { <br><small>còn @DinhDang.Tien(k.KhauTruConLai)</small> }</td><td class="so"><b>@DinhDang.Tien(k.ThucLinh)</b></td><td><a asp-action="Phieu" asp-route-thang="@ky.Thang" asp-route-nam="@ky.Nam" asp-route-nhanVienId="@d.NhanVienId">Phiếu</a></td></tr>
+}
+<tr><td colspan="9"><b>Tổng cộng</b></td><td class="so"><b>@DinhDang.Tien(Model.Sum(d => d.KetQua.ThucLinh))</b></td><td></td></tr>
+</tbody></table></section>

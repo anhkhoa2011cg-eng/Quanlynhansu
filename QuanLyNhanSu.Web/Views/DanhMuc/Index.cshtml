@@ -1,0 +1,22 @@
+@model DanhMuc
+@{ ViewData["Title"] = "Danh mục"; }
+<h1>Danh mục</h1>
+<div class="row">
+<div class="col-lg-6"><section class="o"><h2>Phòng ban</h2>
+    <table class="table"><thead><tr><th>Mã</th><th>Tên</th><th class="so">Nhân viên</th><th></th></tr></thead><tbody>
+    @foreach (var p in Model.PhongBan) { <tr><td>@p.Ma</td><td>@p.Ten</td><td class="so">@p.SoNhanVien</td><td class="so"><form asp-action="XoaPhongBan" method="post" data-hoi="Xóa phòng ban này?"><input type="hidden" name="id" value="@p.Id"><button class="btn btn-sm btn-outline-secondary">Xóa</button></form></td></tr> }
+    </tbody></table>
+    <form class="dong mt-3" asp-action="LuuPhongBan" method="post"><label>Mã<input class="form-control" name="Ma" size="8" required></label><label>Tên phòng ban<input class="form-control" name="Ten" required></label><button class="btn btn-primary">Thêm</button></form>
+</section></div>
+<div class="col-lg-6"><section class="o"><h2>Chức vụ</h2>
+    <table class="table"><thead><tr><th>Tên</th><th class="so">Phụ cấp/tháng</th><th class="so">Nhân viên</th><th></th></tr></thead><tbody>
+    @foreach (var c in Model.ChucVu) { <tr><td>@c.Ten</td><td class="so">@DinhDang.Tien(c.PhuCap)</td><td class="so">@c.SoNhanVien</td><td class="so"><form asp-action="XoaChucVu" method="post" data-hoi="Xóa chức vụ này?"><input type="hidden" name="id" value="@c.Id"><button class="btn btn-sm btn-outline-secondary">Xóa</button></form></td></tr> }
+    </tbody></table>
+    <form class="dong mt-3" asp-action="LuuChucVu" method="post">
+        <label>Chức vụ<select class="form-select" name="Id"><option value="0">Thêm mới</option>@foreach (var c in Model.ChucVu) { <option value="@c.Id">Sửa: @c.Ten</option> }</select></label>
+        <label>Tên<input class="form-control" name="Ten" size="14" required></label><label>Phụ cấp<input class="form-control" type="number" name="PhuCap" min="0" value="0"></label><button class="btn btn-primary">Lưu</button></form>
+</section></div></div>
+<section class="o"><h2>Ngày lễ hưởng nguyên lương</h2>
+    <table class="table"><tbody>@foreach (var n in Model.NgayLe) { <tr><td>@DinhDang.Ngay(n.Ngay)</td><td>@n.Ten</td><td class="so"><form asp-action="XoaNgayLe" method="post" data-hoi="Xóa ngày lễ này?"><input type="hidden" name="ngay" value="@DinhDang.Nhap(n.Ngay)"><button class="btn btn-sm btn-outline-secondary">Xóa</button></form></td></tr> }</tbody></table>
+    <form class="dong mt-3" asp-action="LuuNgayLe" method="post"><label>Ngày<input class="form-control" type="date" name="ngay" required></label><label>Tên ngày lễ<input class="form-control" name="ten" maxlength="100" required></label><button class="btn btn-primary">Lưu</button></form>
+</section>

@@ -1,0 +1,11 @@
+@model DongLuong
+@{ KyLuong ky = ViewBag.Ky; ViewData["Title"] = "Phiếu lương"; var k = Model.KetQua; }
+<section class="o phieu"><h1>Phiếu lương tháng @ky.Thang/@ky.Nam @(ky.DaChot ? "" : "(tạm tính)")</h1>
+<p>@Model.MaNV - <b>@Model.HoTen</b><br>@Model.TenChucVu, @Model.TenPhongBan<br>Lương cơ bản: @DinhDang.Tien(Model.LuongCoBan) đ</p>
+<table class="table"><tbody>
+<tr><td>Công đi làm</td><td>@DinhDang.So(k.CongLam)</td></tr><tr><td>Công nghỉ phép năm</td><td>@DinhDang.So(k.CongPhep)</td></tr><tr><td>Công ngày lễ</td><td>@DinhDang.So(k.CongLe)</td></tr>
+<tr><td>Lương theo công (@DinhDang.So(k.CongHuongLuong)/@k.CongChuan công)</td><td>@DinhDang.Tien(k.LuongCong)</td></tr><tr><td>Phụ cấp chức vụ</td><td>@DinhDang.Tien(k.PhuCap)</td></tr><tr><td>Làm thêm @DinhDang.So(k.GioLamThem) giờ</td><td>@DinhDang.Tien(k.TienLamThem)</td></tr><tr><td>Thưởng</td><td>@DinhDang.Tien(k.Thuong)</td></tr>
+<tr class="tong"><td>Tổng thu nhập</td><td>@DinhDang.Tien(k.TongThuNhap)</td></tr><tr><td>Bảo hiểm người lao động đóng</td><td>-@DinhDang.Tien(k.BaoHiem)</td></tr><tr><td>Khấu trừ</td><td>-@DinhDang.Tien(k.KhauTru)</td></tr>
+@if (k.KhauTruConLai > 0) { <tr><td>Khấu trừ chưa thực hiện do vượt mức 30%</td><td>@DinhDang.Tien(k.KhauTruConLai)</td></tr> }
+<tr class="tong"><td>Thực lĩnh (đồng)</td><td>@DinhDang.Tien(k.ThucLinh)</td></tr></tbody></table>
+<p><small>Chưa gồm thuế thu nhập cá nhân.</small></p><button class="btn btn-outline-primary khong-in" onclick="print()">In phiếu</button></section>

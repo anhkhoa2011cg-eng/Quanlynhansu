@@ -1,0 +1,8 @@
+@model List<KyLuong>
+@{ ViewData["Title"] = "Lương"; DateTime nay = ViewBag.Nay; }
+<h1>Kỳ lương</h1>
+<section class="o"><form class="dong" asp-action="Tinh" method="post">
+    <label>Tháng<input class="form-control" type="number" name="thang" min="1" max="12" value="@nay.Month"></label><label>Năm<input class="form-control" type="number" name="nam" min="2000" max="2100" value="@nay.Year"></label><button class="btn btn-primary">Tính lương</button></form></section>
+<section class="o"><table class="table"><thead><tr><th>Kỳ</th><th>Trạng thái</th><th>Lần tính gần nhất</th><th class="so">Nhân viên</th><th class="so">Tổng thực lĩnh</th><th></th></tr></thead><tbody>
+@foreach (var k in Model) { <tr><td>Tháng @k.Thang/@k.Nam</td><td>@(k.DaChot ? "Đã chốt" : "Tạm tính")</td><td>@k.NgayTinh.ToString("HH:mm dd/MM/yyyy")</td><td class="so">@k.SoNhanVien</td><td class="so">@DinhDang.Tien(k.TongThucLinh)</td><td><a asp-action="Bang" asp-route-thang="@k.Thang" asp-route-nam="@k.Nam">Xem bảng lương</a></td></tr> }
+</tbody></table>@if (Model.Count == 0) { <p class="mb-0 mt-3">Chưa có kỳ lương. Chọn tháng rồi bấm Tính lương.</p> }</section>

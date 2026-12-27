@@ -1,0 +1,18 @@
+@model List<ThuongKhauTru>
+@{ ViewData["Title"] = "Thưởng, khấu trừ"; int thang = ViewBag.Thang, nam = ViewBag.Nam; }
+<h1>Thưởng và khấu trừ tháng @thang/@nam</h1>
+<section class="o"><h2>Thêm khoản</h2>
+    <form class="dong" asp-action="Them" method="post">
+        <label>Nhân viên<select class="form-select" name="NhanVienId">@foreach (NhanVien n in ViewBag.NhanVien) { <option value="@n.Id">@n.MaNV @n.HoTen</option> }</select></label>
+        <label>Loại<select class="form-select" name="Loai"><option value="Thuong">Thưởng</option><option value="KhauTru">Khấu trừ</option></select></label>
+        <label>Ngày<input class="form-control" type="date" name="Ngay" required></label>
+        <label>Số tiền<input class="form-control" type="number" name="SoTien" min="1000" step="1" required></label>
+        <label>Lý do<input class="form-control" name="LyDo" maxlength="200" required></label>
+        <button class="btn btn-primary">Lưu khoản</button>
+    </form><p class="mt-2 mb-0"><small>Khấu trừ dùng cho tạm ứng hoặc bồi thường thiệt hại. Không dùng phạt tiền thay cho kỷ luật lao động.</small></p></section>
+<section class="o">
+    <form class="dong mb-3" method="get"><label>Tháng<input class="form-control" type="number" name="thang" min="1" max="12" value="@thang"></label><label>Năm<input class="form-control" type="number" name="nam" min="2000" max="2100" value="@nam"></label><button class="btn btn-outline-primary">Xem</button></form>
+    <table class="table"><thead><tr><th>Ngày</th><th>Nhân viên</th><th>Loại</th><th class="so">Số tiền</th><th>Lý do</th><th></th></tr></thead><tbody>
+    @foreach (var t in Model) { <tr><td>@DinhDang.Ngay(t.Ngay)</td><td>@t.MaNV @t.HoTen</td><td>@(t.Loai == "Thuong" ? "Thưởng" : "Khấu trừ")</td><td class="so">@DinhDang.Tien(t.SoTien)</td><td>@t.LyDo</td><td><form asp-action="Xoa" method="post" data-hoi="Xóa khoản này?"><input type="hidden" name="id" value="@t.Id"><button class="btn btn-sm btn-outline-secondary">Xóa</button></form></td></tr> }
+    </tbody></table>@if (Model.Count == 0) { <p class="mb-0 mt-3">Tháng này chưa có khoản nào.</p> }
+</section>

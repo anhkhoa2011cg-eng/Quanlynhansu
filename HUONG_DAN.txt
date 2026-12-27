@@ -1,0 +1,15 @@
+HỆ THỐNG QUẢN LÝ NHÂN SỰ VÀ TÍNH LƯƠNG CƠ BẢN
+
+Cần có: .NET SDK 10, SQL Server (Express trở lên), SQL Server Management Studio (SSMS).
+
+1. Mở SSMS, kết nối tới máy chủ (thường là .\SQLEXPRESS).
+2. Mở và chạy Database/01_TaoBang.sql, sau đó chạy Database/02_DuLieuMau.sql.
+   Lưu ý: tệp 01 xóa các bảng cũ cùng tên trong CSDL QuanLyNhanSu rồi tạo lại.
+3. Nếu tên máy chủ khác, sửa chuỗi kết nối trong QuanLyNhanSu.Web/appsettings.json.
+4. Mở QuanLyNhanSu.sln, đặt QuanLyNhanSu.Web làm project khởi động, nhấn F5.
+   Hoặc chạy lệnh: dotnet run --project QuanLyNhanSu.Web
+   Lần đầu cần Internet để tải thư viện Microsoft.Data.SqlClient.
+5. Mở http://localhost:5080
+
+Tài khoản mẫu: admin / admin123; nhansu / nhansu123; nv002 đến nv010 / nhanvien123
+Chạy kiểm thử: dotnet run --project QuanLyNhanSu.KiemThu

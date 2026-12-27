@@ -1,0 +1,18 @@
+@model List<NhanVien>
+@{ ViewData["Title"] = "Nhân viên"; }
+<div class="d-flex justify-content-between"><h1>Nhân viên</h1><div><a class="btn btn-primary" asp-action="Sua" asp-route-id="0">Thêm nhân viên</a></div></div>
+<section class="o">
+    <form class="dong mb-3" method="get">
+        <label>Tên hoặc mã<input class="form-control" name="q" value="@ViewBag.Q" maxlength="50"></label>
+        <label>Phòng ban<select class="form-select" name="phongBanId"><option value="0">Tất cả</option>@foreach (PhongBan p in ViewBag.PhongBan) { <option value="@p.Id" selected="@(p.Id == ViewBag.PhongBanId)">@p.Ten</option> }</select></label>
+        <label class="pb-2"><input type="checkbox" name="caNghiViec" value="true" checked="@ViewBag.CaNghiViec"> Cả người đã nghỉ việc</label>
+        <button class="btn btn-outline-primary">Tìm</button>
+    </form>
+    <table class="table"><thead><tr><th>Mã</th><th>Họ tên</th><th>Phòng ban</th><th>Chức vụ</th><th>Điện thoại</th><th>Vào làm</th><th class="so">Lương cơ bản</th><th></th></tr></thead><tbody>
+    @foreach (var n in Model)
+    {
+        <tr><td>@n.MaNV</td><td>@n.HoTen @if (n.NgayNghiViec != null) { <br><small>Nghỉ việc từ sau @DinhDang.Ngay(n.NgayNghiViec.Value)</small> }</td><td>@n.TenPhongBan</td><td>@n.TenChucVu</td><td>@n.DienThoai</td><td>@DinhDang.Ngay(n.NgayVaoLam)</td><td class="so">@DinhDang.Tien(n.LuongCoBan)</td><td><a asp-action="Sua" asp-route-id="@n.Id">Sửa</a></td></tr>
+    }
+    </tbody></table>
+    @if (Model.Count == 0) { <p class="mb-0 mt-3">Không có nhân viên phù hợp.</p> }
+</section>
